@@ -147,4 +147,19 @@ And then onclicking the buttons in the view the id of that certain button is pas
                 mAdapter.notifyDataSetChanged();
                 break;    
 
+At first the text in the textbox is stored in menu variable and inserted to an array called ItemArray. A url is given to imageUri for image purpose. Then an object is created for BookRecipesModel whcih is a class made in Model. And then the title of recipe is added as title,the rank is set as 0, Image at the ImageUri added as image. Also it is updated to database using the class dbHelper. Then the list is positioned using layout manage, new one added in the list using item animator and data handled using adapter.
+
+    case R.id.btnBookmarklist:
+                Intent intentBookmark = new Intent(RecipesItemAct.this, BookmarkRecipesList.class);
+                startActivity(intentBookmark);
+                break;
+
+Then it is another case onclicking bookmark recipes, it will redirect to another page BookmarkRecipesLIst. The activity is started using startActivity().
+
+    case R.id.btnRecipesSearch:
+                Intent intentsearch = new Intent(RecipesItemAct.this,RecipesList.class);
+                startActivity(intentsearch);
+                break;
+
+Then it is another case onclicking Search recipes, it will redirect to another page RecipesLIst. The activity is started using startActivity().
     
