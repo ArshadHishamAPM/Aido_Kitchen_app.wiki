@@ -108,8 +108,43 @@ In the function onCreate() the buttons,edit text, recycler view are searched usi
 
     }
 
-In OnResume() function bookmarkRecipesModels contain recipelist. An adapter and a Layout manager is initialized as mAdapter and mLayoutManager. setLayoutManager() in recycler view will helps in positioning the items, setItemAnimator() helps with animating the items for common operations such as Addition or Removal of item and setAdapter() helps to handle the data collection and bind it to the view. notifyDataSetChanged() notifies that the underlying data has been changed and any View reflecting the data set should refresh itself.
+In OnResume() function bookmarkRecipesModels contain recipelist. An adapter and a Layout manager is initialized as mAdapter and mLayoutManager. setLayoutManager() in recycler view will helps in positioning the items, setItemAnimator() helps with animating the items for common operations such as Addition or Removal of item and setAdapter() helps to handle the data collection and bind it to the view. notifyDataSetChanged() notifies that the underlying data has been changed and any View reflecting the data set should refresh itself. S ame process id done on calling OnRestart() function.
 
-    
+     @Override
+    protected void onRestart() {
+        super.onRestart();
+        bookmarkRecipesModels = dbHelper.getRecipeList();
+        Log.i("bookmarkreceipelist",String.valueOf(bookmarkRecipesModels.size()));
+        mAdapter = new RecipeItemAdapter(RecipesItemAct.this, bookmarkRecipesModels);
+        RecyclerView.LayoutManager mLayoutManager = new LinearLayoutManager(getApplicationContext());
+        rv.setLayoutManager(mLayoutManager);
+        rv.setItemAnimator(new DefaultItemAnimator());
+        rv.setAdapter(mAdapter);
+        mAdapter.notifyDataSetChanged();
+    }
+
+And then onclicking the buttons in the view the id of that certain button is passed in switch case. If the add button is clicked the case with id of btnAdd will run.
+
+    case R.id.btnAdd:
+
+                String menu = edtMenu.getText().toString();
+                itemArray.add(menu);
+                String imageUri = "drawable://" + R.mipmap.ic_image_not_fount;
+                BookmarkRecipesModel bookmarkRecipesModelAdd = new BookmarkRecipesModel();
+                bookmarkRecipesModelAdd.setTitle(menu);
+                bookmarkRecipesModelAdd.setIngredient("");
+                bookmarkRecipesModelAdd.setRank("0");
+                bookmarkRecipesModelAdd.setImage(imageUri);
+                bookmarkRecipesModelAdd.setOrignalurl("");
+                bookmarkRecipesModelAdd.setId("0");
+                bookmarkRecipesModels.add(bookmarkRecipesModelAdd);
+                dbHelper.addRecipes(menu, "0", "", imageUri, "");
+                mAdapter = new RecipeItemAdapter(RecipesItemAct.this, bookmarkRecipesModels);
+                RecyclerView.LayoutManager mLayoutManager = new LinearLayoutManager(getApplicationContext());
+                rv.setLayoutManager(mLayoutManager);
+                rv.setItemAnimator(new DefaultItemAnimator());
+                rv.setAdapter(mAdapter);
+                mAdapter.notifyDataSetChanged();
+                break;    
 
     
