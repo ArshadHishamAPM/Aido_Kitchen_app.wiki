@@ -162,4 +162,155 @@ Then it is another case onclicking bookmark recipes, it will redirect to another
                 break;
 
 Then it is another case onclicking Search recipes, it will redirect to another page RecipesLIst. The activity is started using startActivity().
-    
+
+### DietWhiz
+
+On clicking diet whiz the next page will be DietWhizAct having layout dietwhiz. In the layout there is a button called MY DIET to add a new diet. Also there is a list view which shows already added diet. 
+
+
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.dietwhiz);
+        arraydietdata = new ArrayList<>();
+        helper = new DatabaseHalper(this);
+        if (arraydietdata.size() == 0) {
+
+            arraydietdata = helper.getAllRecords();
+            Log.i("dietlist",arraydietdata.toString());
+        }
+
+
+
+At first an array is initiated and also database object is initiated. arraydietdata is an array declared from the class DietItemUtility. It has the data about the diet added. If the size of the array is 0, then all the records from database is fetched and stored in arraydietdata.
+
+     mButtonCreate = (Button) findViewById(R.id.btn_logbook);
+        
+        mListView = (ListView) findViewById(R.id.listview_logbookitem);
+
+        mListView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+               
+                DietItemsUtility dietitem = new DietItemsUtility();
+                int _id = arraydietdata.get(position).getId();
+
+                
+                Intent mIntent = new Intent(DietwhizAct.this,DietSingleRecordAct.class);
+                mIntent.putExtra("ItemId",_id);
+                startActivity(mIntent);
+            }
+        });
+mButtonCreate refer to MY DIET button and mListView refer to the listview of already added diet. On clicking mListview some parameters are passed contains the positions where clicked, id of the diet clicked. _id contains the id of the diet clicked.And then onclicking it will redirect to a page DietSingleRecordAct with _id using .putExtra().
+
+    array = new ArrayList<String>();
+        mButtonCreate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent mDietIntent = new Intent(DietwhizAct.this, AddDietAct.class);
+                startActivity(mDietIntent);
+
+            }
+        });
+
+And next, onclicking MY DIET button another page called AddDietAct get opened. And here we can enter details and add new diet.
+
+### Grocery
+
+On clicking Grocery the next page will be GroceryAct having layout activity_grocery. In the layout there is an add button to add store name and groceries. And a list view which lists the added groceries.
+
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_grocery);
+        helper = new DatabaseHalper(this);
+        arraystorename=helper.getAllStoreName();
+        Toolbar myToolbar = (Toolbar) findViewById(R.id.toolbar);
+        setSupportActionBar(myToolbar);
+        TextView textView = (TextView)myToolbar.findViewById(R.id.toolbar_title);
+        Log.e("ALLDATA" ,"" +arraystorename);
+       
+
+        mButtonAddStore = (Button) findViewById(R.id.btn_AddStore);
+      
+        mListView = (ListView) findViewById(R.id.lv_groceryitemlist);
+
+Here the components in the layout are searched using id and assigned to different variables. The add button is assigned to variable mButtonAddStore and list of items to mListView.
+
+      mButtonAddStore.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                final Dialog dialog = new Dialog(GroceryAct.this);
+                dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+                dialog.setContentView(R.layout.customedialog);
+                Button cancelbutton = (Button) dialog.findViewById(R.id.cancel);
+                Button savebutton = (Button) dialog.findViewById(R.id.save);
+                final EditText mEditTextAddStoreName = (EditText)dialog.findViewById(R.id.edt_AddStoreName);
+                cancelbutton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        dialog.dismiss();
+                    }
+                });
+
+                savebutton.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+
+                        String StoreName = mEditTextAddStoreName.getText().toString();
+                        arraystorename = new ArrayList<StoreNameUtility>();
+                        recreate();
+                        helper.InsetStoreName(new StoreNameUtility(StoreName));
+                        dialog.dismiss();
+                    }
+                });
+
+                dialog.show();
+            }
+        });
+
+On clicking add button a dialog box will open having the layout customdialog. The customdialog layout have a textbox and 2 buttons namely add and cancel. Cancel button is assigned to variable cancelbutton and add button to savebutton. Textbox given to mEditTextAddStoreName. On clicking cancel button the dialog box get dismiss. On clicking add button, the text in text box is fetched and converted to string and stored in variable StoreName. Then the page is reloaded then the storename is added to the database.The dialog box is dismissed.
+
+    materialDesignSpinner.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+                @Override
+                public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+
+                    GroceryList = parent.getItemAtPosition(position).toString();
+                    if(GroceryList != null)
+                    {
+                        arraygrocerylist = helper.getAllGroceryAddItem(GroceryList);
+                    }else{
+                        Toast.makeText(GroceryAct.this,"Please select grocery",Toast.LENGTH_SHORT).show();
+                    }
+
+On clicking any of the item in the List the parent,position and id of the item is passed. The item is converted to string and stored in GroceryList. If GroceryList is not null get all the details about that item stored in an array arraygrocerylist in the class GroceryAddItemUtility. arraygrocerylist is an object of the class GroceryAddItemUtility which contains itemname,price,weight and image. If the GroceryList is null, it will show a message "Please select grocery".
+
+      for(int i = 0; i < arraygrocerylist.size(); i++)
+                    {
+                        if(arraygrocerylist.get(i).grocery.equalsIgnoreCase(GroceryList))
+                        {
+                            array_grocery_Item = new ArrayList<GroceryAddItemUtility>();
+                            String G_ItemName = arraygrocerylist.get(i).getItemname().toString();
+                            String G_ItemPrice = arraygrocerylist.get(i).getItemprice().toString();
+                            String G_ItemWeight = arraygrocerylist.get(i).getItemwieght().toString();
+                            byte[] G_ItemPic = arraygrocerylist.get(i).getItemproductimage();
+                            array_grocery_Item.add(new GroceryAddItemUtility(GroceryList,G_ItemName,G_ItemPrice,G_ItemWeight,G_ItemPic));
+                        }
+
+                    }
+
+Then looping through the arraygrocerylist, we can access name,price,weight and pic of the item selected. These attributes of the item are stored in each of the variables and are inserted to an array called array_grocery_Item.
+
+### BARTENDER
+
+On clicking Bartender the next page will be BarTenderVitualWineAct having layout activity_bartandervitualwine. 
+
+     
+        bottelglasss = (ImageView)findViewById(R.id.bottleglass1);
+        bottelglasss.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent mIntentStoreItem = new Intent(BarTanderVitualWineAct.this, VirtualWineManager.class);
+                startActivity(mIntentStoreItem);
+
+The bottle glass at the right side is searched by id and assigned to variable bottelglass. On clicking the bottle then it is directed to another page VirtualWineManager and startactivity there.
