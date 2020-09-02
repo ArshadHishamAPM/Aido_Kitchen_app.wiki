@@ -314,3 +314,67 @@ On clicking Bartender the next page will be BarTenderVitualWineAct having layout
                 startActivity(mIntentStoreItem);
 
 The bottle glass at the right side is searched by id and assigned to variable bottelglass. On clicking the bottle then it is directed to another page VirtualWineManager and startactivity there.
+
+        tabLayout = (TabLayout) findViewById(R.id.bartandervitualwinetabs);
+        tabLayout.setupWithViewPager(viewPager);
+        for (int i = 0; i < tabLayout.getTabCount(); i++) {
+            TabLayout.Tab tab = tabLayout.getTabAt(i);
+            RelativeLayout relativeLayout = (RelativeLayout)
+                    LayoutInflater.from(this).inflate(R.layout.tab_layout, tabLayout, false);
+
+            TextView tabTextView = (TextView) relativeLayout.findViewById(R.id.tab_title);
+            tabTextView.setText(tab.getText());
+            tab.setCustomView(relativeLayout);
+            tab.select(); 
+        if(i==2){
+                View view = (View) relativeLayout.findViewById(R.id.tabdivider);
+                view.setVisibility(View.GONE);
+            }
+        }
+
+The bartendervirtualwinetabs are searched with id and stored in a variable called tabLayout. setupWithViewPager will link the given ViewPager and this tabLayout together so that changes in one are automatically reflected in the other. Then a loop is created with counts of tab and each of the tab is accessed using getTabAt(i). The tab_title in tab_layout page have been searched by id and stored in tabTextView. The text got from tab is set as text in tabTextView. If i=2 then the visibility of the tab is set to GONE that is it become invisible.
+
+     private void setupViewPager(ViewPager viewPager) {
+
+        ViewPagerAdapter adapter = new ViewPagerAdapter(getSupportFragmentManager());
+        adapter.addFragment(new ManageBarShelfFragment(), "MANAGE BAR SHELF");
+        adapter.addFragment(new MyBarShelfFragment(), "MY BAR SHELF CART");
+        // adapter.addFragment(new ShoppingFragment(), "SHOPPING");
+        viewPager.setAdapter(adapter);
+    }
+The viewpager is set up here. An adapter is created and initialized. getSupportFragmentManager() will return the FragmentManager for interacting with fragments associated with this activity. Then 2 fragments are added to the adapter for each of the title MANAGE BAR SHELF and MY BAR SHELF CART.
+
+     class ViewPagerAdapter extends FragmentPagerAdapter {
+        private final List<Fragment> mFragmentList = new ArrayList<>();
+        private final List<String> mFragmentTitleList = new ArrayList<>();
+
+        public ViewPagerAdapter(FragmentManager manager) {
+            super(manager);
+        }
+
+        @Override
+        public Fragment getItem(int position) {
+            return mFragmentList.get(position);
+        }
+
+        @Override
+        public int getCount() {
+            return mFragmentList.size();
+        }
+
+        public void addFragment(Fragment fragment, String title) {
+            mFragmentList.add(fragment);
+            mFragmentTitleList.add(title);
+           }
+
+Then 2 new arrays are created mFragmentList and mFragmentTitleList. mFragmentList is of the type fragment and mFragmentTitleList is of the type string. On calling getItem it will return the position from mFragmentList and on calling getCount it will return the size of mFragmentList. addFragment will then add the fragment and title to respective arrays.
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        
+        getMenuInflater().inflate(R.menu.bartendar_menu, menu);
+        return true;
+    }
+
+Here menu is inflated. This adds items to the action bar if it is present.
+
