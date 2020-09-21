@@ -1,6 +1,6 @@
 activity_main.xml is the page displayed as home page which contains 2 linear layout and 2 image views in it. HomeAct.java controls the navigation to different pages while clicking on these.
 
-### HomeAct.java:
+## Home
 
 At first 2 linear layouts and 2 image views are declared. linear layouts are for Recipes and Diet whiz while image views are for grocery and bar tender. In case of linear layout, we can enter to next page by clicking anywhere on that particular layout. In case of image view, we can enter to next page by clicking only on the image.
 
