@@ -1,6 +1,6 @@
 activity_main.xml is the page displayed as home page which contains 2 linear layout and 2 image views in it. HomeAct.java controls the navigation to different pages while clicking on these.
 
-HomeAct.java:
+### HomeAct.java:
 
 At first 2 linear layouts and 2 image views are declared. linear layouts are for Recipes and Diet whiz while image views are for grocery and bar tender. In case of linear layout, we can enter to next page by clicking anywhere on that particular layout. In case of image view, we can enter to next page by clicking only on the image.
 
@@ -62,11 +62,11 @@ And then onclicking on view, it is redirected to another page according to the i
 
 If the id got is of linearRecipe the page will directed to RecipesItemAct. If the id is of Img_Dietwhiz the page will directed to  DietwhizAct. If the id is of ivgrocery the page will directed to GroceryAct. If the id is of bartender the page will directed to BarTanderVirtualWineAct. These activities are started using startActivity().
 
-### Recipes
+## Recipes
 
 On clicking recipes the next page will be RecipesItemAct having layout activity_recipes_item. In the layout on top bar there are 2 buttons Recipes Bookmark and Search Recipes on either side. Also there is a text box with an ADD button. 
 
-RecipesItemAct:
+### RecipesItemAct:
 
      @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -163,7 +163,7 @@ Then it is another case onclicking bookmark recipes, it will redirect to another
 
 Then it is another case onclicking Search recipes, it will redirect to another page RecipesLIst. The activity is started using startActivity().
 
-### DietWhiz
+## DietWhiz
 
 On clicking diet whiz the next page will be DietWhizAct having layout dietwhiz. In the layout there is a button called MY DIET to add a new diet. Also there is a list view which shows already added diet. 
 
@@ -216,7 +216,7 @@ mButtonCreate refer to MY DIET button and mListView refer to the listview of alr
 
 And next, onclicking MY DIET button another page called AddDietAct get opened. And here we can enter details and add new diet.
 
-### Grocery
+## Grocery
 
 On clicking Grocery the next page will be GroceryAct having layout activity_grocery. In the layout there is an add button to add store name and groceries. And a list view which lists the added groceries.
 
@@ -301,7 +301,7 @@ On clicking any of the item in the List the parent,position and id of the item i
 
 Then looping through the arraygrocerylist, we can access name,price,weight and pic of the item selected. These attributes of the item are stored in each of the variables and are inserted to an array called array_grocery_Item.
 
-### BARTENDER
+## BARTENDER
 
 On clicking Bartender the next page will be BarTenderVitualWineAct having layout activity_bartandervitualwine. 
 
